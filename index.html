@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Minecraft Hosting Products</title>
+    <style>
+        /* Sharper rendering */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .product-card {
+            background-color: #1e1e1e;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+        .banner {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(to bottom, #0f0f0f, #2d4a2d),
+                        url('https://via.placeholder.com/600x300/3a5f3a/ffffff?text=Minecraft+Banner+Style') center/cover no-repeat;
+        }
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #4caf50;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .content {
+            padding: 20px;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 16px 0;
+            color: #ffffff;
+        }
+        .specs {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            font-size: 15px;
+            color: #e0e0e0;
+        }
+        .specs li {
+            padding: 8px 0;
+            border-bottom: 1px solid #333;
+        }
+        .specs li:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff4444;
+        }
+        .stock {
+            font-size: 15px;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .add-to-cart {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+        }
+        .add-to-cart:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
+        }
+        .cart-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- All 10 Prime products generated dynamically -->
+    </div>
+
+    <script>
+        const products = [
+            "Prime 1GB", "Prime 2GB", "Prime 3GB", "Prime 4GB", "Prime 5GB",
+            "Prime 6GB", "Prime 7GB", "Prime 8GB", "Prime 9GB", "Prime 10GB"
+        ];
+
+        // Realistic premium pricing (higher than Low tier ~Rp5000)
+        // Base ~Rp15,000 for 1GB, +Rp12,000 per additional GB → logical scaling & bulk discount feel
+        const prices = [
+            "Rp.15000.00", "Rp.27000.00", "Rp.39000.00", "Rp.51000.00", "Rp.63000.00",
+            "Rp.75000.00", "Rp.87000.00", "Rp.99000.00", "Rp.111000.00", "Rp.123000.00"
+        ];
+
+        const container = document.querySelector('.container');
+
+        products.forEach((product, index) => {
+            const ram = product.split(' ')[1]; // e.g., "5GB"
+            const cores = ram.replace('GB', ''); // "5"
+
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="banner">
+                    <div class="badge">Available</div>
+                </div>
+                <div class="content">
+                    <h2 class="title">${product}</h2>
+                    <ul class="specs">
+                        <li>AMD Ryzen 9 9950X Processor</li>
+                        <li>${cores} Cores</li>
+                        <li>${ram} DDR5 RAM</li>
+                        <li>NVMe SSD</li>
+                        <li>Extra Port</li>
+                        <li>Backup Slot</li>
+                    </ul>
+                    <div class="footer">
+                        <div class="price">${prices[index]}</div>
+                        <div class="stock">51 in stock</div>
+                    </div>
+                    <button class="add-to-cart">
+                        <svg class="cart-icon" viewBox="0 0 24 24">
+                            <path d="M17 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2m-10 0a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2m.5-3h12.55l2.5-9H6.08l-.58-2H1v2h4l3.42 12H19v-2H8.42z"/>
+                        </svg>
+                        Add to cart
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
